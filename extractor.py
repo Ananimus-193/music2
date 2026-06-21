@@ -3,7 +3,11 @@ from tkinter import messagebox, filedialog
 import yt_dlp
 import threading
 import os
-
+import sys
+# [자동 경로 탐색 코드]
+# 윈도우에서 실행될 때 FFmpeg 경로를 프로그램이 스스로 찾게 만듭니다.
+if getattr(sys, 'frozen', False):
+    os.environ["PATH"] += os.pathsep + os.path.dirname(sys.executable)
 # --- 음원 다운로드 로직 (안정화 순정 버전 - OAuth 제외) ---
 def download_audio(urls, status_label, url_text, download_btn, save_dir):
     total = len(urls)
