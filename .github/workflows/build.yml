@@ -1,0 +1,30 @@
+name: Build Windows EXE on Mac
+
+on: [push] # 코드가 업데이트(Push)될 때마다 자동으로 빌드가 시작됩니다.
+
+jobs:
+  build:
+    runs-on: windows-latest # 마이크로소프트가 제공하는 최신 윈도우 컴퓨터를 켭니다.
+    
+    steps:
+    - name: 1. 내 코드 복사해오기
+      uses: actions/checkout@v4
+
+    - name: 2. 윈도우에 파이썬 설치하기
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11' # 파이썬 버전을 지정합니다.
+
+    - name: 3. 음악 추출기에 필요한 부품 설치하기
+      run: |
+        pip install yt-dlp beautifulsoup4 requests pyinstaller
+
+    - name: 4. EXE 파일로 컴파일하기
+      run: |
+        pyinstaller -w -F extractor.py
+
+    - name: 5. 완성된 EXE 파일을 다운로드 링크로 보관하기
+      uses: actions/upload-artifact@v4
+      with:
+        name: Windows-Music-Extractor # 다운로드 받을 폴더 이름
+        path: dist/extractor.exe       # 컴파일 완료된 exe 파일 위치
